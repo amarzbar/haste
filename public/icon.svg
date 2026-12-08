@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F08A3C"/><stop offset="1" stop-color="#C24E12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- fasting ring: track plus a 3/4 progress arc -->
+  <circle cx="512" cy="540" r="270" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="72"/>
+  <path d="M512 270 A270 270 0 1 1 242 540" fill="none" stroke="#FFFFFF" stroke-width="72" stroke-linecap="round"/>
+  <!-- stopwatch crown -->
+  <rect x="462" y="150" width="100" height="56" rx="20" fill="#FFFFFF"/>
+  <circle cx="512" cy="540" r="44" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Haste</title>
+    <meta name="description" content="Intermittent fasting timer and tracker" />
+    <!-- Opaque status bar ("default"): see Salik's index.html for why not black-translucent on iOS 26 -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF6F1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15110E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Haste" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply dark mode before first paint so there's no light flash
+      (function () {
+        try {
+          var st = JSON.parse(localStorage.getItem('haste')).settings;
+          var dark = st.darkMode === 'dark' || (st.darkMode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          if (dark && st.oled) document.documentElement.classList.add('oled');
+          if (st.theme) document.documentElement.setAttribute('data-theme', st.theme);
+        } catch (e) {
+          if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

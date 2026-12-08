@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-secondary: var(--secondary);
+  --color-secondary-fg: var(--secondary-fg);
+  --color-muted: var(--muted);
+  --color-muted-fg: var(--muted-fg);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-destructive: var(--destructive);
+}
+
+/* Ember: the default. Salik's warm cream surfaces with an amber-orange lead
+   colour, so the two apps sit side by side without looking the same. */
+:root {
+  --background: #FAF6F1; --foreground: #1C1814; --card: #FFFFFF;
+  --primary: #D9621C; --primary-fg: #FFFFFF; --secondary: #FCEBDD; --secondary-fg: #B24E12;
+  --muted: #F4EEE7; --muted-fg: #8A8178; --accent: #C2912E;
+  --border: #E8E0D7; --good: #1C7A52; --warn: #C2912E; --destructive: #DC2626;
+}
+.dark {
+  --background: #15110E; --foreground: #F3ECE5; --card: #1F1915;
+  --primary: #F07A33; --primary-fg: #1A0A00; --secondary: #2C1C12; --secondary-fg: #F5A26C;
+  --muted: #261F1A; --muted-fg: #8F857B; --accent: #D7AE4A;
+  --border: #322923; --good: #26A870; --warn: #D7AE4A; --destructive: #EF4444;
+}
+
+/* Other palettes: light first, dark second so it wins in dark mode */
+:root[data-theme="sunset"] { --primary: #C2365A; --primary-fg: #FFF; --secondary: #F9E1E7; --secondary-fg: #A12A4A; --background: #FCF6F5; --muted: #F6ECEC; --border: #EDDCDC; }
+.dark[data-theme="sunset"] { --primary: #E8577D; --primary-fg: #1F0710; --secondary: #36161F; --secondary-fg: #F29AB2; --background: #1A0F12; --card: #24151A; --muted: #2E1B21; --border: #3D252C; }
+:root[data-theme="ocean"] { --primary: #1F6FB2; --primary-fg: #FFF; --secondary: #E2EEF8; --secondary-fg: #195C94; --background: #F4F7FB; --muted: #ECF1F7; --border: #DCE4EE; }
+.dark[data-theme="ocean"] { --primary: #4C9BE0; --primary-fg: #04121F; --secondary: #12233A; --secondary-fg: #8CC0EE; --background: #0B131E; --card: #111C2B; --muted: #172537; --border: #213247; }
+:root[data-theme="forest"] { --primary: #1C7A52; --primary-fg: #FFF; --secondary: #EBF5EF; --secondary-fg: #1C7A52; --background: #F7F7F2; --muted: #EFF1EA; --border: #E0E3D8; }
+.dark[data-theme="forest"] { --primary: #26A870; --primary-fg: #0A150E; --secondary: #162519; --secondary-fg: #6FCF9F; --background: #101410; --card: #171D17; --muted: #1E261E; --border: #2A332A; }
+:root[data-theme="plum"] { --primary: #7A4BB0; --primary-fg: #FFF; --secondary: #EFE7F8; --secondary-fg: #643C93; --background: #F8F5FB; --muted: #F1ECF7; --border: #E3DBEE; }
+.dark[data-theme="plum"] { --primary: #A57BE0; --primary-fg: #12082A; --secondary: #241A3B; --secondary-fg: #C6A9F0; --background: #120D1C; --card: #1B1428; --muted: #231B33; --border: #30264A; }
+
+/* Pure black (OLED), dark mode only; works with every palette */
+.dark.oled { --background: #000000; --card: #0B0B0B; --muted: #141414; --border: #232323; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Scrolling: the document scrolls, always, with iOS's natural bounce. No
+   overscroll lock and no fixed root; the header and tab bar float over the
+   page instead. The body is one pixel taller than the screen so a swipe
+   always moves something, even on a short page. */
+body {
+  margin: 0;
+  min-height: calc(100dvh + 1px);
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS 26 home-screen app: Liquid Glass blurs the band under the status bar,
+   so top bars pad past it (same fix as Salik). */
+:root { --edge-ramp: 0px; }
+@media (display-mode: standalone) { :root { --edge-ramp: 28px; } }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Small caps card headings, as in Salik */
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); }
+
+@keyframes slide-in { from { transform: translateX(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.subpage { animation: slide-in 0.22s ease-out; }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .subpage, .pulse-soft { animation: none; } }
