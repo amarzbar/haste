@@ -68,14 +68,16 @@ React + Vite PWA ──(localStorage, instant)──▶ UI
 ### Production (mavis)
 
 Runs in Docker on port **3014** (Salik is on 3011, Vaultwarden on 3012),
-bound to localhost. `tailscale serve` gives it HTTPS on the tailnet only:
-**https://mavis.chimera-alioth.ts.net:8444**. Web Push needs HTTPS.
+bound to mavis's Tailscale IP. Nginx Proxy Manager terminates HTTPS for
+**https://haste.amarzbar.xyz** (a DNS-only Cloudflare A record pointing at
+100.67.68.86, so only the tailnet can reach it) and forwards to
+100.67.68.86:3014. Web Push needs the HTTPS.
 
 ```bash
 git clone https://github.com/amarzbar/haste.git ~/services/haste
 cd ~/services/haste
+echo HASTE_BIND=100.67.68.86 > .env
 docker compose pull && docker compose up -d
-tailscale serve --bg --https=8444 http://127.0.0.1:3014
 ```
 
 Every push to `main` builds `ghcr.io/amarzbar/haste:latest` in GitHub
@@ -90,9 +92,8 @@ settings), `vapid.json` (the Web Push keys: **keep it**, or every device has
 to subscribe again), `push-subscriptions.json`, `sent-log.json`, and daily
 backups in `backups/`.
 
-To give it a name like the other apps instead (haste.amarzbar.xyz), add the
-DNS record and a Nginx Proxy Manager host pointing at mavis:3014, and bind
-the port to the Tailscale IP.
+Without a domain, `sudo tailscale serve --bg --https=8444 http://127.0.0.1:3014`
+(and no `.env`) serves it at https://mavis.chimera-alioth.ts.net:8444 instead.
 
 ### Local development
 

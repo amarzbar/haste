@@ -6,10 +6,11 @@ services:
     build: .
     container_name: haste
     restart: always
-    # Localhost only: `tailscale serve` puts HTTPS in front of it, tailnet only
-    # (https://mavis.chimera-alioth.ts.net:8444). Web Push needs HTTPS.
+    # HASTE_BIND (in .env) picks the address: on mavis it is the Tailscale IP,
+    # where Nginx Proxy Manager forwards haste.amarzbar.xyz, as with Salik and
+    # Baseline. Defaults to localhost. Web Push needs the HTTPS in front.
     ports:
-      - "127.0.0.1:3014:3014"
+      - "${HASTE_BIND:-127.0.0.1}:3014:3014"
     environment:
       PORT: 3014
       VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@example.com}
