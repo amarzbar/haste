@@ -6,7 +6,7 @@ import * as push from './push.js';
 import * as scheduler from './scheduler.js';
 
 const app = express();
-const PORT = process.env.PORT || 3012;
+const PORT = process.env.PORT || 3014;
 const DIST_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 
 app.use(express.json({ limit: '2mb' }));

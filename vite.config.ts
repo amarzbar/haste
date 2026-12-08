@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    // `bun run dev` alongside `bun run start` (port 3012) gets the real API
-    proxy: { '/api': 'http://localhost:3012' },
+    // `bun run dev` alongside `bun run start` (port 3014) gets the real API
+    proxy: { '/api': 'http://localhost:3014' },
   },
 });

@@ -14,5 +14,5 @@ RUN npm install --omit=dev --no-package-lock express@4 web-push@3 node-cron@3
 COPY server ./server
 COPY --from=build /app/dist ./dist
 VOLUME ["/app/data"]
-EXPOSE 3012
+EXPOSE 3014
 CMD ["node", "server/index.js"]

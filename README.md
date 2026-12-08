@@ -67,12 +67,15 @@ React + Vite PWA ──(localStorage, instant)──▶ UI
 
 ### Production (mavis)
 
-Port **3012** (Salik is on 3011).
+Runs in Docker on port **3014** (Salik is on 3011, Vaultwarden on 3012),
+bound to localhost. `tailscale serve` gives it HTTPS on the tailnet only:
+**https://mavis.chimera-alioth.ts.net:8444**. Web Push needs HTTPS.
 
 ```bash
-mkdir -p ~/services/haste && cd ~/services/haste
-git clone https://github.com/amarzbar/haste.git .
-docker compose up -d
+git clone https://github.com/amarzbar/haste.git ~/services/haste
+cd ~/services/haste
+docker compose pull && docker compose up -d
+tailscale serve --bg --https=8444 http://127.0.0.1:3014
 ```
 
 Every push to `main` builds `ghcr.io/amarzbar/haste:latest` in GitHub
@@ -87,15 +90,16 @@ settings), `vapid.json` (the Web Push keys: **keep it**, or every device has
 to subscribe again), `push-subscriptions.json`, `sent-log.json`, and daily
 backups in `backups/`.
 
-Push needs HTTPS, so serve it the same way as Salik (Tailscale or a reverse
-proxy).
+To give it a name like the other apps instead (haste.amarzbar.xyz), add the
+DNS record and a Nginx Proxy Manager host pointing at mavis:3014, and bind
+the port to the Tailscale IP.
 
 ### Local development
 
 ```bash
 pnpm install          # or bun install
-pnpm build && pnpm start          # app + API on http://localhost:3012
-pnpm dev                          # Vite on :5173, proxies /api to :3012
+pnpm build && pnpm start          # app + API on http://localhost:3014
+pnpm dev                          # Vite on :5173, proxies /api to :3014
 pnpm test                         # bun test
 ```
 
